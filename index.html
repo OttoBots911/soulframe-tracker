@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101710"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Soulframe Hub">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Soulframe Completion Hub</title>
+<style>
+:root{--bg:#101510;--panel:#19221c;--panel2:#202b23;--line:#344238;--text:#edf3e9;--muted:#a9b7a9;--gold:#d4b778;--green:#8fc49b;--red:#d98b7e}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#26352a 0,#101510 55%);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:26px max(18px,calc((100vw - 1180px)/2));border-bottom:1px solid var(--line);background:#101710d9}
+.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:.16em;font-size:11px;font-weight:700}
+h1{font:500 clamp(28px,5vw,44px)/1.1 Georgia,serif;margin:8px 0}p{color:var(--muted);margin:7px 0}
+main{max-width:1180px;margin:22px auto;padding:0 18px 50px}
+.notice{border:1px solid #806d43;background:#2c281b;padding:13px 15px;border-radius:12px;color:#ead9ad;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.card,.panel{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:15px;padding:16px}
+.stat strong{font:500 30px Georgia;color:var(--gold);display:block}.stat span{font-size:12px;color:var(--muted)}
+.progress{height:8px;background:#354238;border-radius:9px;overflow:hidden;margin-top:10px}.progress i{display:block;height:100%;background:var(--green);width:0}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+button,.btn,select,input{font:inherit;border-radius:9px;border:1px solid var(--line);padding:9px 12px;background:#1b271f;color:var(--text)}
+button,.btn{cursor:pointer}button:hover,.btn:hover{border-color:var(--gold)}button.active{background:#46583f;border-color:var(--gold)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.toolbar input{flex:1;min-width:180px}
+.layout{display:grid;grid-template-columns:245px 1fr;gap:14px}.side{align-self:start;position:sticky;top:12px}
+.catlist{display:grid;gap:5px}.catlist button{text-align:left;display:flex;justify-content:space-between;background:transparent}
+.catlist button small{color:var(--muted)}.item{display:flex;align-items:center;gap:10px;border-bottom:1px solid #2b392f;padding:11px 3px}.item:last-child{border:0}
+.item input[type=checkbox]{width:18px;height:18px;accent-color:#8fc49b}.item .name{flex:1}.item small{color:var(--muted);display:block}
+.tag{font-size:11px;border:1px solid var(--line);border-radius:20px;padding:2px 8px;color:var(--muted)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.tiny{font-size:12px;color:var(--muted)}
+h2{font:500 23px Georgia;margin:0 0 10px}.empty{padding:28px;text-align:center;color:var(--muted)}
+a{color:#d9c38e}.sourcegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.source{display:block;text-decoration:none;border:1px solid var(--line);border-radius:12px;padding:14px;background:#1c281f}.source b{display:block;color:var(--text)}.source span{font-size:12px;color:var(--muted)}
+@media(max-width:760px){
+ body{padding-bottom:env(safe-area-inset-bottom)}header{padding:20px 16px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.card{padding:12px}.stat strong{font-size:25px}.layout{grid-template-columns:1fr}.side{position:static;padding:12px}.catlist{display:flex;overflow-x:auto;gap:7px;padding-bottom:5px}.catlist button{white-space:nowrap;flex:0 0 auto;border:1px solid var(--line);padding:10px 12px}.catlist button small{margin-left:6px}.sourcegrid{grid-template-columns:1fr}nav{position:sticky;top:0;z-index:5;background:#101710ed;padding:8px 0;margin:12px 0;backdrop-filter:blur(10px)}nav button{flex:1 1 auto;min-height:44px;padding:9px 10px;font-size:13px}.toolbar input,.toolbar select{min-height:44px}.item{min-height:62px;gap:9px}.item input[type=checkbox]{width:23px;height:23px;flex:0 0 auto}.item button{min-height:42px;padding:8px}.actions button,.btn{min-height:44px}main{padding-left:12px;padding-right:12px}
+}
+</style></head>
+<body>
+<header><div class="eyebrow">Envoy's field journal · personal tracker</div><h1>Soulframe Completion Hub</h1><p>One place to track your collection, mastery, discoveries and world progress.</p></header>
+<main>
+<div class="notice"><b>Update integrity:</b> This is a personal tracker, not an official Soulframe service. Your checkmarks save in this browser. Automatic live catalog syncing is not available from a verified official game-data API, so new content must be reviewed against the official patch notes and then added/imported. The links below open the current community catalogs and map.</div>
+<section class="grid" id="stats">
+ <div class="card stat"><span>Tracked entries</span><strong id="total">0</strong><span id="catalogCount">Catalog reference: 0</span></div>
+ <div class="card stat"><span>Acquired / discovered</span><strong id="done">0</strong><span>Marked complete</span></div>
+ <div class="card stat"><span>Still to do</span><strong id="left">0</strong><span>In your personal list</span></div>
+ <div class="card stat"><span>Personal completion</span><strong id="pct">0%</strong><div class="progress"><i id="bar"></i></div></div>
+</section>
+<nav>
+<button class="active" data-view="tracker">My Tracker</button><button data-view="world">World & Map</button><button data-view="updates">Updates & Sources</button><button data-view="backup">Backup / Import</button>
+</nav>
+<section id="trackerView">
+<div class="layout">
+<aside class="panel side"><h2>Categories</h2><div class="catlist" id="categories"></div></aside>
+<div class="panel"><div class="toolbar"><input id="search" placeholder="Search your tracker…"><select id="filter"><option value="all">All statuses</option><option value="todo">Not complete</option><option value="done">Completed</option><option value="mastered">Mastered</option></select></div>
+<div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><div><h2 id="catTitle">Weapons</h2><div class="tiny" id="catInfo"></div></div><button id="addBtn">＋ Add entry</button></div>
+<div id="items"></div></div></div></section>
+<section id="worldView" hidden><div class="panel"><h2>Midrath exploration</h2><p>Use the live interactive map for exact marker coordinates, dungeons, shrines, towns, vendors, encounters, weapon racks, chests and collectibles. Markers and progress on the external map are separate from this journal.</p><div class="sourcegrid">
+<a class="source" target="_blank" href="https://metabattle.com/soulframe/tools/map"><b>Metabattle interactive map</b><span>3,521 markers · dungeons, encounters, collectibles and spawn points</span></a>
+<a class="source" target="_blank" href="https://avakot.org/soulmap"><b>Soulmap / Avakot</b><span>Preludes 17.5 map · regions, named places, dungeons and marker progress</span></a>
+<a class="source" target="_blank" href="https://www.soulframe.tools/map"><b>Soulframe.tools map</b><span>2D / 3D map · seven regions and named places</span></a>
+<a class="source" target="_blank" href="https://metabattle.com/soulframe/tools/database/locations"><b>Locations database</b><span>Journal location index</span></a></div></div></section>
+<section id="updatesView" hidden><div class="panel"><h2>Update watch</h2><p><b>Last verified reference:</b> Preludes 17.5 · build 2026.12.16.15.31 (community database label). This page does not silently change your inventory when a patch appears.</p><div class="sourcegrid">
+<a class="source" target="_blank" href="https://www.soulframe.com/en/patch-notes?page=1"><b>Official Soulframe patch notes ↗</b><span>Primary source for new content and fixes</span></a>
+<a class="source" target="_blank" href="https://metabattle.com/soulframe/tools/database"><b>Complete community database ↗</b><span>Weapons, armor, Pacts, crafting, journal, enemies and more</span></a>
+<a class="source" target="_blank" href="https://metabattle.com/soulframe/tools/progress-tracker"><b>Community collection tracker ↗</b><span>307 entries in its indexed collection tracker; browser-saved checkmarks</span></a>
+<a class="source" target="_blank" href="https://www.soulframe.com/en/news"><b>Official news ↗</b><span>Announcements and dev updates</span></a></div><div class="actions"><button id="checkUpdates">Open official patch notes</button><span class="tiny">For reliable updates: compare official patch notes → verify new entries in the database → add them here.</span></div></div></section>
+<section id="backupView" hidden><div class="panel"><h2>Backup & import</h2><p>Export your personal list regularly. Import a JSON backup made by this tracker to restore it on another browser/device.</p><div class="actions"><button id="export">Export backup (.json)</button><label class="btn">Import backup <input id="import" type="file" accept=".json,application/json" hidden></label><button id="reset">Reset all progress</button></div><p class="tiny">Your data is stored locally in this browser. Clearing browser/site data can erase it. Use Export to keep a backup.</p></div></section>
+</main>
+<script>
+const catalog = [
+["Weapons",69,["Avex","Basker's Wrest","Blitzel","Bog & Myrtle","Cenotaph","Clivers","Cobladh","Coiled Dawn","Creance","Dewelion","Dhrullai","Duhk Halic","Espadarte","Esthelle","Faider's Crook","Falx","Farilwyd","Fletchnockt-X","Fulkrom","Gathannan","Goody's Edge","Grimana","Grinn","Gwylen","Gystalt","Igne Mora","Ilverac","Juniper","Loksprik","Lyke-Wake","Maestro","Marrow's Bane","Nasilk-Urytes-III","Navalha","Needleseye","Nettle","Nurash","Odiac","Orst-III","Oryn-Umbr","Precklies","Purity","Rivt-II","Rook","Rostrum","Seathorn","Silistavf","Skílter","Sollos-I","Stultin","Tessard","The Alder","The Erstroot","The Ivor","The Paragon","The Royal Tines","The Starling","Thistle","Thrice Spurns","Unsula"]],
+["Armor",93,["Arbearer's Braes","Arbearer's Mask","Arbearer's Pauncher","Armet of Orengall","Bascinet of The Mendicant King","Brazen Lung","Buskins of The Sleeve","Ceptet's Carapace","Ceptet's Gaiters","Ceptet's Headstone","Circade's Greaves","Circade's Gutguard","Circade's Helm of Deceit","Coronal of The Sleeve","Corpse's Carapace","Crone Cucurbita Mask","Drudger's Helm","Duelo Ribbon Helm","Fire King's Kilt","Fire King's Plackart","Forgetfire Braes","Forgetfire Leathers","Forgetfire Visard","Forsaken Rags","Garren's Cloven Hosen","Garren's Crown of Grace","Gilet of The Sleeve","Great Helm of The Fire King","Greaves of the Grave","Inquisitor's Belfry","Inquisitor's Birze","Inquisitor's Pulpit","Laid Bare","Lil' Zook Mask","Mendicant King's Sabatons","Mendicant King's Suit of Rancor","Mestra's Breeches","Mestra's Furbelow","Mestra's Helm","Mockery Binds","Mockery Douthrot","Mockery Ilk","Orengall's Cuirass","Orengall's Greaves","Oscelda's Blues","Oscelda's Diadem","Oscelda's Featherbinds","Pensive's Bonnet","Pensive's Cloak","Pensive's Pantaloons","Poppa Pepo Mask","Regalia of Garren Rood","Regent's Drapery","Regent's Shell","Regent's Veil","Shrike's Claes","Shrike's Clavisons","Shrike's Lockmaw","Sirin's Plainhide","Sirin's Shroud"]],
+["Pacts",15,["Bromius","Duelo","Feykin","Garren Rood","Mora's Hand","Ode Shrike","Ode Tempest","Orengall","Oscelda","Sirin","Tethren","Vadagar","Wyld Oscelda","Wyld Sirin","Wyld Tethren"]],
+["Talismans",33,[]],["Motes",64,[]],["Gear",25,[]],["Crafting materials",71,[]],["Tempers",42,[]],["Joineries",35,[]],["Palettes",20,[]],["Bundles",58,[]],["Miscellaneous inventory",20,[]],
+["Fables",34,[]],["Locations",61,[]],["Ancestors",10,[]],["Foes / enemies",88,["Armoured Mockery","Baliq","Banneret","Banneret Anara","Banneret Kylst","Banneret Toshtan","Bedrock Mockery","Bisulcam","Canid Mockery","Castellan Malrog","Ceptet","Circade","Conductor Benisun","Conductor Hydor","Conductor Petra","Crypt Crawlers","Deadwood Mockery","Dhonu","Discharged Nimrod","Elite Ode'n Starcaster","Etheldred The Weaver","Faider Fowl","Fallen Jotar","Flayed Reaper","Fore-Feller Hewyl","Gnarled Reaper","Gourdo","Grandmother Weaver","Gravestone Mockery","Gruulseeker Ruthos","Gruulseeker Sontaro","Gwylen","Ichorous Wardog","Igne Mora","Inquisitor Galsar","Kabocha","Knell Knight","Lady Deora","Masterless Hound","Mendicant Ichorlich","Mendicant King","Mendicant Knight","Mendicant Reinbreaker","Mendicant Steed","Mendicant Thrall","Mestra Carmo","Mockery Swine","Mother Weaver","Nimrod","Ode'n Caelam","Ode'n Conductor","Ode'n Starcaster","Ode'n Wardog","Phantom Sprout","Rat","Rostrum","Rotted Sproutfolk","Rotted Sproutling","Rotted Swampsprout"]],
+["Wildlife",30,[]],["Notes",14,[]],["Guidebook",8,[]],["Combat Arts",90,[]],["Factions",4,[]],["Votives",7,[]],["Weapon epithets",65,[]],["Appearance",69,[]],["Emotes",8,[]],["Encounters",9,[]],["Pact abilities",49,[]],["Boons & Orisons",33,[]],["Store & cosmetics",13,[]]
+];
+const key='soulframeHubV1'; let data=JSON.parse(localStorage.getItem(key)||'{}'); let active='Weapons',view='tracker';
+const all=()=>Object.values(data).flat();
+function save(){localStorage.setItem(key,JSON.stringify(data));render()}
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function seed(){catalog.forEach(([cat,total,names])=>{if(!data[cat])data[cat]=names.map((name,i)=>({id:cat+'-'+i,name,done:false,mastered:false,notes:''}))})}
+seed();
+function render(){
+ const entries=all(),done=entries.filter(x=>x.done).length,mastered=entries.filter(x=>x.mastered).length;
+ document.getElementById('total').textContent=entries.length;document.getElementById('done').textContent=done;document.getElementById('left').textContent=entries.length-done;let pct=entries.length?Math.round(done/entries.length*100):0;document.getElementById('pct').textContent=pct+'%';document.getElementById('bar').style.width=pct+'%';
+ document.getElementById('catalogCount').textContent='Reference catalog: '+catalog.reduce((a,c)=>a+c[1],0)+' indexed records across categories';
+ document.getElementById('categories').innerHTML=catalog.map(([cat,total])=>`<button class="${active===cat?'active':''}" data-cat="${safe(cat)}"><span>${safe(cat)}</span><small>${(data[cat]||[]).filter(x=>x.done).length}/${(data[cat]||[]).length} · ref ${total}</small></button>`).join('');
+ document.getElementById('catTitle').textContent=active;let meta=catalog.find(x=>x[0]===active);document.getElementById('catInfo').textContent=`${(data[active]||[]).length} names currently loaded in your personal list · ${meta[1]} entries in the referenced database category`;
+ let q=document.getElementById('search').value.toLowerCase(),f=document.getElementById('filter').value;
+ let arr=(data[active]||[]).filter(x=>x.name.toLowerCase().includes(q)).filter(x=>f==='all'||(f==='done'&&x.done)||(f==='todo'&&!x.done)||(f==='mastered'&&x.mastered));
+ document.getElementById('items').innerHTML=arr.length?arr.map(x=>`<div class="item"><input type="checkbox" ${x.done?'checked':''} data-done="${safe(x.id)}"><div class="name">${safe(x.name)}<small>${safe(x.notes||'')}</small></div>${x.mastered?'<span class="tag">Mastered</span>':''}<button data-master="${safe(x.id)}" title="Toggle mastered">Max rank</button><button data-edit="${safe(x.id)}" title="Edit notes/name">⋯</button></div>`).join(''):'<div class="empty">No matching entries. Add one, or open the complete live database for the full catalog.</div>';
+}
+document.addEventListener('click',e=>{
+ let c=e.target.closest('[data-cat]');if(c){active=c.dataset.cat;render()}
+ let d=e.target.closest('[data-done]');if(d){let x=(data[active]||[]).find(x=>x.id===d.dataset.done);if(x){x.done=d.checked;save()}}
+ let m=e.target.closest('[data-master]');if(m){let x=(data[active]||[]).find(x=>x.id===m.dataset.master);if(x){x.mastered=!x.mastered;if(x.mastered)x.done=true;save()}}
+ let ed=e.target.closest('[data-edit]');if(ed){let x=(data[active]||[]).find(x=>x.id===ed.dataset.edit);if(x){let n=prompt('Edit item name:',x.name);if(n!==null&&n.trim())x.name=n.trim();let note=prompt('Notes / location / level:',x.notes||'');if(note!==null)x.notes=note;save()}}
+});
+document.getElementById('search').addEventListener('input',render);document.getElementById('filter').addEventListener('change',render);
+document.getElementById('addBtn').onclick=()=>{let n=prompt('Name of the item, enemy, location or objective:');if(n&&n.trim()){data[active].push({id:'custom-'+Date.now(),name:n.trim(),done:false,mastered:false,notes:'User-added'});save()}};
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{view=b.dataset.view;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));['tracker','world','updates','backup'].forEach(v=>document.getElementById(v+'View').hidden=v!==view)});
+document.getElementById('checkUpdates').onclick=()=>window.open('https://www.soulframe.com/en/patch-notes?page=1','_blank');
+document.getElementById('export').onclick=()=>{let blob=new Blob([JSON.stringify({version:1,exported:new Date().toISOString(),data},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='soulframe-progress-backup.json';a.click();URL.revokeObjectURL(a.href)};
+document.getElementById('import').onchange=async e=>{try{let obj=JSON.parse(await e.target.files[0].text());if(!obj.data)throw Error();data=obj.data;save();alert('Backup imported.')}catch(_){alert('That file is not a valid Soulframe tracker backup.')}};
+document.getElementById('reset').onclick=()=>{if(confirm('Erase all personal progress and restore the starter list?')){data={};seed();save()}};
+render();
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{})); }
+</script></body></html>
